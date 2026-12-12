@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // A chaque appel http, on crée une nouvelle instance de GetPublisherByIdUseCase et CreatePublisherUseCase
 builder.Services.AddScoped<GetPublisherByIdUseCase>();
 builder.Services.AddScoped<CreatePublisherUseCase>();
+builder.Services.AddScoped<UpdatePublisherUseCase>();
 
 // Une seule instance de DapperPublisherRepository est créée et partagée pour toute la durée de vie de l'application
 builder.Services.AddSingleton<IPublisherRepository, DapperPublisherRepository>();

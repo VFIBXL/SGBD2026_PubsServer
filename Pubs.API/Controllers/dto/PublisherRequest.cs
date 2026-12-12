@@ -8,5 +8,10 @@ namespace Pubs.API.Controllers.dto
         {
             return Publisher.Create(Id, Name, City, Country);
         }
+
+        public UpdatePublisherCommand ToUpdateCommand(string id)
+        {
+            return new UpdatePublisherCommand(id, Name, City, Country);
+        }
     }
 }

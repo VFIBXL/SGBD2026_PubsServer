@@ -40,5 +40,24 @@ namespace Pubs.Infrastructure.Publishers
                 return publisherRow?.ToDomain();
             }
         }
+
+        public Task UpdateAsync(Publisher publisher, CancellationToken cancellationToken)
+        {
+            string sql = Utils.LoadFileFromAssembly("UpdatePublisher.sql");
+
+            using (IDbConnection connection = new SqlConnection(_connectionString))
+            {
+                var dbArgs = new
+                {
+                    id = publisher.Id,
+                    name = publisher.Name,
+                    city = publisher.City,
+                    country = publisher.Country
+                };
+                connection.Execute(sql, dbArgs);
+            }
+
+            return Task.CompletedTask;
+        }
     }
 }

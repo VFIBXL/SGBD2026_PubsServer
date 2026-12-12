@@ -9,5 +9,6 @@ namespace Pubs.Application.publishers
     {
         Task<Publisher ?> GetByIdAsync(string publisherId, CancellationToken cancellationToken);
         Task AddAsync(Publisher publisher, CancellationToken cancellationToken);
+        Task UpdateAsync(Publisher publisher, CancellationToken cancellationToken);
     }
 }

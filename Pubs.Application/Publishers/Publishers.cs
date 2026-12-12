@@ -1,4 +1,5 @@
-﻿using Pubs.Domain;
+﻿using Pubs.Application.Publishers.dto;
+using Pubs.Domain;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -48,5 +49,39 @@ namespace Pubs.Application.publishers
             return publisher;
         }
 
+    }
+
+    public class UpdatePublisherUseCase
+    {
+        private readonly IPublisherRepository _publisherRepository;
+        public UpdatePublisherUseCase(IPublisherRepository publisherRepository)
+        {
+            _publisherRepository = publisherRepository;
+        }
+        public async Task<Publisher?> ExecuteAsync(UpdatePublisherCommand updateCommand, CancellationToken cancellationToken)
+        {
+            if (updateCommand == null)
+            {
+                throw new ArgumentNullException(nameof(updateCommand), "Update command cannot be null.");
+            }
+
+            var existingPublisher = await _publisherRepository.GetByIdAsync(updateCommand.Id, cancellationToken);
+            if (existingPublisher == null)
+            {
+                return null; // Publisher not found
+            }
+
+            // Create a new Publisher instance with updated values
+            var updatedPublisher = Publisher.Create(
+                existingPublisher.Id,
+                updateCommand.Name ?? existingPublisher.Name,
+                updateCommand.City ?? existingPublisher.City,
+                updateCommand.Country ?? existingPublisher.Country
+            );
+
+            await _publisherRepository.UpdateAsync(updatedPublisher, cancellationToken);
+            
+            return updatedPublisher;
+        }
     }
 }

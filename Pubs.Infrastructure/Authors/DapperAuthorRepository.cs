@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Options;
 using Pubs.Application.publishers;
 using Pubs.Application.Publishers;
 using Pubs.Domain;
@@ -16,9 +17,9 @@ namespace Pubs.Infrastructure.Authors
     {
         private readonly string _connectionString;
 
-        public DapperAuthorRepository()
+        public DapperAuthorRepository(IOptions<DatabaseOptions> databaseOptions)
         {
-            _connectionString = "Server=(local);Database=pubs;user=sa;password=Ephec+Woluwe;TrustServerCertificate=True;";
+            _connectionString = databaseOptions.Value.ConnectionString;
         }
 
         public Task<bool> DeleteAuthorWithTitleLinksAsync(string authorId, CancellationToken cancellationToken)

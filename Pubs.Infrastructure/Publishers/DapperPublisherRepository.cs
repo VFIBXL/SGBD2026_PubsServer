@@ -7,7 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
+using Microsoft.Extensions.Options;
 
 namespace Pubs.Infrastructure.Publishers
 {
@@ -15,9 +17,9 @@ namespace Pubs.Infrastructure.Publishers
     {
         private readonly string _connectionString;
 
-        public DapperPublisherRepository()
+        public DapperPublisherRepository(IOptions<DatabaseOptions> databaseOptions)
         {
-            _connectionString = "Server=(local);Database=pubs;user=sa;password=Ephec+Woluwe;TrustServerCertificate=True;";
+            _connectionString = databaseOptions.Value.ConnectionString;
         }
 
         public Task AddAsync(Publisher publisher, CancellationToken cancellationToken)

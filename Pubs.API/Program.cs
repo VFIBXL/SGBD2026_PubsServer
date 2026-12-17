@@ -1,17 +1,23 @@
-﻿using Pubs.Application.publishers;
+﻿using Pubs.API;
+using Pubs.Application;
+using Pubs.Application.publishers;
+using Pubs.Application.Publishers;
+using Pubs.Infrastructure;
+using Pubs.Infrastructure.Authors;
 using Pubs.Infrastructure.Publishers;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-// A chaque appel http, on crée une nouvelle instance de GetPublisherByIdUseCase et CreatePublisherUseCase
-builder.Services.AddScoped<GetPublisherByIdUseCase>();
-builder.Services.AddScoped<CreatePublisherUseCase>();
-builder.Services.AddScoped<UpdatePublisherUseCase>();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-// Une seule instance de DapperPublisherRepository est créée et partagée pour toute la durée de vie de l'application
-builder.Services.AddSingleton<IPublisherRepository, DapperPublisherRepository>();
+// A chaque appel http, on crée une nouvelle instance de GetPublisherByIdUseCase et CreatePublisherUseCase
+builder.Services.AddApplication();
+
+// Une seule instance de DapperAuthorRepository est créée et partagée pour toute la durée de vie de l'application
+builder.Services.AddInfrastructure();   
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -24,6 +30,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 

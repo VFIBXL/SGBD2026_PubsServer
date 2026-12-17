@@ -1,4 +1,5 @@
-﻿using Pubs.Application.Publishers.dto;
+﻿using Pubs.Application.Exceptions;
+using Pubs.Application.Publishers.dto;
 using Pubs.Domain;
 using System;
 using System.Collections.Generic;
@@ -68,7 +69,7 @@ namespace Pubs.Application.publishers
             var existingPublisher = await _publisherRepository.GetByIdAsync(updateCommand.Id, cancellationToken);
             if (existingPublisher == null)
             {
-                return null; // Publisher not found
+                throw new NotFoundException($"Publisher with ID '{updateCommand.Id}' not found.");
             }
 
             // Create a new Publisher instance with updated values

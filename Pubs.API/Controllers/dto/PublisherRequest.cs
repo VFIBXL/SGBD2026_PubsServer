@@ -1,4 +1,5 @@
-﻿using Pubs.Domain;
+﻿using Pubs.Application.Publishers.dto;
+using Pubs.Domain;
 
 namespace Pubs.API.Controllers.dto
 {

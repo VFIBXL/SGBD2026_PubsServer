@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Pubs.Domain.Exceptions;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -28,12 +29,14 @@ namespace Pubs.Domain
 
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentException("Publisher name cannot be null or empty.", nameof(name));
+                throw new InvalidLastNameException(name);
+                    //ArgumentException("Publisher name cannot be null or empty.", nameof(name));
             }
 
             if (string.IsNullOrWhiteSpace(country))
             {
-                throw new ArgumentException("Publisher country cannot be null or empty.", nameof(country));
+                throw new InvalidCountryException(country);
+                //throw new ArgumentException("Publisher country cannot be null or empty.", nameof(country));
             }
 
             return new Publisher(id, name, city, country);

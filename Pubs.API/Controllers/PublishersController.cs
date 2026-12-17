@@ -11,22 +11,16 @@ namespace Pubs.API.Controllers
     [ApiController]
     public class PublishersController : ControllerBase
     {
-        private readonly GetPublisherByIdUseCase _publisherService;
-        private readonly CreatePublisherUseCase _createPublisherService;
         private readonly UpdatePublisherUseCase _updatePublisherService;
-        public PublishersController(GetPublisherByIdUseCase publisherService, 
-               CreatePublisherUseCase createPublisherService, 
-               UpdatePublisherUseCase updatePublisherService)
+        public PublishersController(UpdatePublisherUseCase updatePublisherService)
         {
-            _publisherService = publisherService;
-            _createPublisherService = createPublisherService;
             _updatePublisherService = updatePublisherService;
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<PublisherResponse?>> GetPublisherById(string id , CancellationToken cancellationToken)
+        public async Task<ActionResult<PublisherResponse?>> GetPublisherById([FromServices] GetPublisherByIdUseCase publisherService, string id , CancellationToken cancellationToken)
         {
-            Publisher? publisher = await _publisherService.ExecuteAsync(id, cancellationToken);
+            Publisher? publisher = await publisherService.ExecuteAsync(id, cancellationToken);
             
             if (publisher == null)
             {
@@ -38,11 +32,11 @@ namespace Pubs.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PublisherResponse>> CreatePublisher([FromBody] PublisherRequest publisherRequest, CancellationToken cancellationToken)
+        public async Task<ActionResult<PublisherResponse>> CreatePublisher([FromServices] CreatePublisherUseCase createPublisherService, [FromBody] PublisherRequest publisherRequest, CancellationToken cancellationToken)
         {
             Publisher publisher = publisherRequest.ToDomain();
 
-            Publisher publisherCreated = await _createPublisherService.ExecuteAsync(publisher, cancellationToken);
+            Publisher publisherCreated = await createPublisherService.ExecuteAsync(publisher, cancellationToken);
 
             var response = PublisherResponse.FromDomain(publisherCreated);
             
